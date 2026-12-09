@@ -1,0 +1,8 @@
+-r requirements.txt
+
+# biblioteka do tworzenia testów
+pytest
+
+
+#wtyczka do pomiaru pokrycia kodu z testami
+pytest-cov
