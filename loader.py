@@ -74,6 +74,7 @@ def wczytaj_dane(sciezka: Path) -> pd.DataFrame:
             sep=",", on_bad_lines="error", index_col=False,
         )
     except (OSError, UnicodeError, pd.errors.ParserError, pd.errors.EmptyDataError) as blad:
+        logger.exception("Nie udało się wczytać pliku CSV: %s", sciezka.name)
         raise BladWczytywania(f"Nie można wczytać pliku CSV: {blad}") from blad
     except ValueError as blad:
         raise BladWczytywania(f"Nieprawidłowy format CSV: {blad}") from blad
@@ -85,6 +86,9 @@ def wczytaj_dane(sciezka: Path) -> pd.DataFrame:
     brakujace = [kolumna for kolumna in WYMAGANE_KOLUMNY if kolumna not in dane.columns]
     dodatkowe = [kolumna for kolumna in dane.columns if kolumna not in WYMAGANE_KOLUMNY]
     if brakujace or dodatkowe:
+        logger.error("Niepoprawna struktura kolumn")
+            
+        
         raise BladWczytywania(
             f"Niepoprawne kolumny. Brakujące: {brakujace or 'brak'}; "
             f"nieoczekiwane: {dodatkowe or 'brak'}."
