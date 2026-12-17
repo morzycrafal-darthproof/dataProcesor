@@ -267,11 +267,11 @@ if __name__ == "__main__":
     try:
         konfiguruj_logger()
 
-        logger.info("Uruchomiono aplikację DataProcessor.")
+        logger.info("Uruchomiono aplikację DataProcessor")
 
         uruchom()
 
-        logger.info("Zakończono działanie aplikacji DataProcessor.")
+        logger.info("Zakończono pracę aplikacji DataProcessor")
         
     except (KeyboardInterrupt, EOFError):
         print("\nPrzerwano działanie aplikacji.")
