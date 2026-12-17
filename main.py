@@ -6,6 +6,7 @@ Uruchomienie: python main.py (bez argumentów wiersza poleceń).
 from pathlib import Path
 import re
 import time
+import logging
 
 import pandas as pd
 
@@ -13,10 +14,15 @@ from analyzer import analizuj_sprzedaz
 from exporter import BladEksportu, zapisz_odrzucone, zapisz_raport
 from loader import BladWczytywania, lista_plikow, wczytaj_dane
 from validator import sprawdz_dane
+from logger import konfiguruj_logger
+
 
 KATALOG_PROJEKTU = Path(__file__).resolve().parent
 KATALOG_DANYCH = KATALOG_PROJEKTU / "data"
 KATALOG_WYNIKOW = KATALOG_PROJEKTU / "output"
+
+# tworzenie logger przypiasnego do aktualnego modułu (main.py) i konfiguracja loggera
+logger = logging.getLogger(__name__)
 
 
 def utworz_stan() -> dict:
@@ -259,6 +265,15 @@ def uruchom() -> None:
 
 if __name__ == "__main__":
     try:
+        konfiguruj_logger()
+
+        logger.info("Uruchomiono aplikację DataProcessor.")
+
         uruchom()
+
+        logger.info("Zakończono działanie aplikacji DataProcessor.")
+        
     except (KeyboardInterrupt, EOFError):
         print("\nPrzerwano działanie aplikacji.")
+
+

@@ -2,8 +2,12 @@
 
 from pathlib import Path
 import csv
+import logging
+
+
 import pandas as pd
 
+logger = logging.getLogger(__name__)
 
 class BladWczytywania(ValueError):
     """Oznacza problem z odczytem lub strukturą pliku CSV."""
@@ -55,6 +59,7 @@ def wczytaj_dane(sciezka: Path) -> pd.DataFrame:
         BladWczytywania: Gdy plik jest niedostępny, pusty, uszkodzony,
             nie ma wymaganych kolumn lub zawiera ich duplikaty.
     """
+    logger.info("Rozpoczęto wczytywanie danych")
     try:
         if not sciezka.is_file():
             raise BladWczytywania(f"Nie znaleziono pliku: {sciezka}")
@@ -84,4 +89,12 @@ def wczytaj_dane(sciezka: Path) -> pd.DataFrame:
             f"Niepoprawne kolumny. Brakujące: {brakujace or 'brak'}; "
             f"nieoczekiwane: {dodatkowe or 'brak'}."
         )
+
+
+    logger.info("Wczytano %d rekordy", (len(dane)))
+    logger.debug("kolumny w kliku csv: %s", (list(dane.columns)))
+    # logger.debug("kolumny w kliku csv: %s", (list(dane.columns)))
+    # %d - liczba całkowita, %s - ciąg znaków, %f - liczba zmiennoprzecinkowa
+    # %.4f - liczba zmiennoprzecinkowa z 4 miejscami po przecinku
+    # %s - przekazanie tekstu, który zostanie sformatowany przez str() lub repr()
     return dane.loc[:, list(WYMAGANE_KOLUMNY)].copy()

@@ -1,7 +1,10 @@
 """Obliczanie statystyk sprzedaży na podstawie poprawnych danych."""
 
 from decimal import Decimal
+import logging
 import pandas as pd
+
+logger = logging.getLogger(__name__)
 
 
 def analizuj_sprzedaz(poprawne: pd.DataFrame) -> dict:
@@ -19,6 +22,9 @@ def analizuj_sprzedaz(poprawne: pd.DataFrame) -> dict:
     Raises:
         ValueError: Gdy brakuje wymaganych kolumn analitycznych.
     """
+
+    logger.info("Rozpoczęto analizę sprzedaży")
+
     wymagane = {"produkt", "kategoria", "ilosc", "cena_jednostkowa"}
     if not wymagane.issubset(poprawne.columns):
         raise ValueError("Brak kolumn potrzebnych do analizy sprzedaży.")
