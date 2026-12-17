@@ -96,7 +96,6 @@ def wczytaj_dane(sciezka: Path) -> pd.DataFrame:
 
 
     logger.info("Wczytano %d rekordów", (len(dane)))
-    logger.debug("kolumny w pliku csv: %s", (list(dane.columns)))
     # logger.debug("kolumny w pliku csv: %s", (list(dane.columns)))
     # %d - liczba całkowita, %s - ciąg znaków, %f - liczba zmiennoprzecinkowa
     # %.4f - liczba zmiennoprzecinkowa z 4 miejscami po przecinku

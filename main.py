@@ -77,7 +77,15 @@ def wczytaj_w_menu(stan: dict) -> None:
         sciezka = wybierz_plik()
         if sciezka is None:
             return
+        # rozpoczęcie pomiaru
+        start = time.perf_counter()
+        # wykonanie właściwej operacji
         dane = wczytaj_dane(sciezka)
+        # obliczenie czasu wykonania
+        czas = time.perf_counter() - start
+        # zapisanie czasu w stanie aplikacji
+        logger.info("Czas wczytywania: %.4f s", czas)
+
     except BladWczytywania as blad:
         print(f"Błąd wczytywania: {blad}")
         return
@@ -115,9 +123,13 @@ def wykonaj_walidacje(stan: dict) -> None:
     poczatek = time.perf_counter()
     wynik = sprawdz_dane(stan['dane'])
     stan['czas_walidacji'] = time.perf_counter() - poczatek
+
+    logger.info("Czas walidacji:  %.4f s", stan['czas_walidacji'])
+    
     stan['walidacja'] = wynik
     stan['raport'] = None
     stan['czas_analizy'] = None
+
     print(f"\nSprawdzono: {wynik['liczba_wszystkich']}")
     print(f"Poprawne: {len(wynik['poprawne'])}")
     print(f"Odrzucone: {len(wynik['odrzucone'])}")
@@ -142,6 +154,9 @@ def wykonaj_analize(stan: dict) -> None:
     poczatek = time.perf_counter()
     raport = analizuj_sprzedaz(stan['walidacja']['poprawne'])
     stan['czas_analizy'] = time.perf_counter() - poczatek
+
+    logger.info("Czas analizy: %.4f s", stan['czas_analizy'])
+
     stan['raport'] = raport
     print(f"\nLiczba transakcji: {raport['liczba_transakcji']}")
     print(f"Sprzedane sztuki: {raport['sprzedane_sztuki']}")
