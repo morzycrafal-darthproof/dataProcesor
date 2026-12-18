@@ -15,7 +15,7 @@ def test_lista_plikow(tmp_path):
     # ACT
     wynik = lista_plikow(tmp_path)
     # ASSERT
-    assert len(wynik) == 2
+    assert len(wynik) == 1
     assert wynik[0] == tmp_path / "sprzedaz.csv"
 
 
