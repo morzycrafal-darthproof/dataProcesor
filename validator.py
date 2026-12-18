@@ -1,14 +1,13 @@
 """Walidacja danych transakcyjnych z zachowaniem przyczyn odrzucenia."""
 
+import logging
+import re
 from datetime import date
 from decimal import Decimal, InvalidOperation
-import re
-import logging
 
 import pandas as pd
 
 from loader import WYMAGANE_KOLUMNY
-
 
 logger = logging.getLogger(__name__)
 

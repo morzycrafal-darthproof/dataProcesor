@@ -1,9 +1,8 @@
 """Wczytywanie danych sprzedażowych z plików CSV."""
 
-from pathlib import Path
 import csv
 import logging
-
+from pathlib import Path
 
 import pandas as pd
 

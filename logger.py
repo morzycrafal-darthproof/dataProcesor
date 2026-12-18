@@ -1,8 +1,6 @@
-from pathlib import Path
-
 import logging
 from logging.handlers import RotatingFileHandler
-
+from pathlib import Path
 
 KATALOG_PROJEKTU = Path(__file__).resolve().parent
 KATALOG_LOGOW = KATALOG_PROJEKTU / "logs"

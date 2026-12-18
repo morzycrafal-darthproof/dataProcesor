@@ -6,3 +6,7 @@ pytest
 
 #wtyczka do pomiaru pokrycia kodu z testami
 pytest-cov
+
+
+# narzędzie do sprawdzania składni 
+ruff

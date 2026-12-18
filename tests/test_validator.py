@@ -1,6 +1,7 @@
-import pytest
 from decimal import Decimal
-import pandas as pd
+
+import pytest
+
 from validator import _dodatnia_liczba_calkowita, _poprawna_cena, sprawdz_dane
 
 

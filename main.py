@@ -3,20 +3,17 @@
 Uruchomienie: python main.py (bez argumentów wiersza poleceń).
 """
 
-from pathlib import Path
+import logging
 import re
 import time
-import logging
-
-import pandas as pd
+from pathlib import Path
 
 from analyzer import analizuj_sprzedaz
 from exporter import BladEksportu, zapisz_odrzucone, zapisz_raport
 from loader import BladWczytywania, lista_plikow, wczytaj_dane
-from validator import sprawdz_dane
 from logger import konfiguruj_logger
-from monitor import rejestruj_operacje, pokaz_statystyki
-
+from monitor import pokaz_statystyki, rejestruj_operacje
+from validator import sprawdz_dane
 
 KATALOG_PROJEKTU = Path(__file__).resolve().parent
 KATALOG_DANYCH = KATALOG_PROJEKTU / "data"
