@@ -23,13 +23,13 @@ permissions:
 
 # zadania do wykonania
 jobs:
-
+    # ZADANIE 1
     testy:
         name: Testy pytest
 
         runs-on: ubuntu-latest
 
-        # steps - kroki
+        # steps - kroki do wykonania
         steps:
 
             -
@@ -50,5 +50,51 @@ jobs:
                 run: python -m pip install -r requirements-dev.txt
 
             -
-                name: uruchomienie testów
-                run: python -m pytest -v
+                name: uruchomienie testów i raportów
+                # run: >- - pozwala zapisać długie polecenie w jednej linii
+                run: >-
+                    python -m pytest -v
+                    --junitxml=reports/junit.xml
+                    --cov
+                    --cov-report=term-missing
+                    --cov-report=xml:reports/coverage.xml
+                    --cov-report=html:reports/htmlcov
+
+            -
+                name: Udostępnianie raportów
+                if: always()
+                # upload-artifact@v6 - udostępnia pliki wygenerowane podczas pracy workflow
+                uses: actions/upload-artifact@v6
+                with:
+                    name: raporty-ci
+                    path: reports/
+                    # przechowywanie przez 7 dni
+                    retention-days: 7
+
+    # ZADANIE 2
+    jakosc:
+        name: Kontrola jakości kodu
+        runs-on: ubuntu-latest
+
+        steps:
+            -
+                name: Pobieranie repozytorium
+                uses: actions/checkout@v6
+
+            -
+                name: Przygotowanie środowiska Pythona
+                uses: actions/setup-python@v6
+                with:
+                    python-version: '3.12'
+
+            - 
+                name: Instalacja zależności
+                run: python -m pip install -r requirements-dev.txt
+
+            -
+                name: Analiza Ruff
+                run: python -m ruff check .
+
+            -
+                name: Kontrola formatowania
+                run: python -m ruff format --check .
