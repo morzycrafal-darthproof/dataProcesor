@@ -47,7 +47,7 @@ jobs:
             - 
                 name: Instalacja zależności
                 # run - polecenie uruchamiane w terminalu
-                run: python -m pip install -r requrements-dev.txt
+                run: python -m pip install -r requirements-dev.txt
 
             -
                 name: uruchomienie testów
