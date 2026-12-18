@@ -1,0 +1,54 @@
+# Nazwa widoczna na GitHub
+name: CI - dataProcessor
+
+# Zdarzenia uruchamiające workflow
+on:
+    push:
+        branches: [main]
+        paths-ignore:
+            - '**/*.md'
+            - '**/*.txt'
+    pull_request:
+        branches: [main]
+        paths-ignore:
+            - '**/*.md'
+            - '**/*.txt'
+
+    # możliwośc ręcznego uruchomienia
+    workflow_dispatch:
+
+# uprawnienia do odczytu repozytoruim
+permissions:
+    contents: read
+
+# zadania do wykonania
+jobs:
+
+    testy:
+        name: Testy pytest
+
+        runs-on: ubuntu-latest
+
+        # steps - kroki
+        steps:
+
+            -
+                name: Pobieranie repozytorium
+                # uses - wykorzystanie gotowej akcji
+                uses: actions/checkout@v6
+
+            -
+                name: Przygotowanie środowiska Pythona
+                uses: actions/setup-python@v6
+                # with - paramerty przekazywane do akcji
+                with:
+                    python-version: '3.12'
+
+            - 
+                name: Instalacja zależności
+                # run - polecenie uruchamiane w terminalu
+                run: python -m pip install -r requrements-dev.txt
+
+            -
+                name: uruchomienie testów
+                run: python -m pytest -v
