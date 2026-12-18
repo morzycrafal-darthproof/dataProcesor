@@ -33,3 +33,6 @@ def konfiguruj_logger():
         # handler określa gdzie ma zostac przekazany komunikat (konsola, plik, itp.)
         handlers=[konsola, plik],
     )
+
+
+# print(konfiguruj_logger.__doc__)

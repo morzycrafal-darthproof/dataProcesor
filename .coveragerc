@@ -1,0 +1,14 @@
+[run]
+
+# Analiza kodu całego projektu
+source = .
+
+# Pomijanie wskazanych katalogów
+omit = 
+    tests/*
+    .venv/
+
+[report]
+
+# Pokazanie numeró nieprzetestowanych linii
+show_missing = True
