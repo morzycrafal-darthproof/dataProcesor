@@ -7,6 +7,8 @@ from pathlib import Path
 import pandas as pd
 
 logger = logging.getLogger(__name__)
+
+
 class BladEksportu(OSError):
     """Oznacza niepowodzenie zapisu pliku wynikowego."""
 

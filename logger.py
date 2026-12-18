@@ -16,23 +16,20 @@ def konfiguruj_logger():
 
     plik = RotatingFileHandler(
         KATALOG_LOGOW / "app.log",
-        
         # rozmiar uruchamiający rotację (w bajtach)
         maxBytes=1024 * 1024,  # 1 MB
-        # maksymalna liczba plików archiwalnych 
+        # maksymalna liczba plików archiwalnych
         backupCount=3,
-        
-        encoding="utf-8"
+        encoding="utf-8",
     )
     plik.setLevel(logging.DEBUG)
 
     logging.basicConfig(
         # Minimalny poziom rejestrowania komunikatów
         level=logging.DEBUG,
-
         # Format komunikatu
         format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
         # handler określa gdzie ma zostac przekazany komunikat (konsola, plik, itp.)
-        handlers=[konsola, plik]
+        handlers=[konsola, plik],
     )

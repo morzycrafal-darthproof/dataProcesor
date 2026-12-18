@@ -41,7 +41,10 @@ def analizuj_sprzedaz(poprawne: pd.DataFrame) -> dict:
             return pd.DataFrame(columns=[kolumna, "sprzedane_sztuki", "przychod_zl"])
         wynik = (
             dane.groupby(kolumna, as_index=False)
-            .agg(sprzedane_sztuki=("ilosc", "sum"), przychod_grosze=("przychod_grosze", "sum"))
+            .agg(
+                sprzedane_sztuki=("ilosc", "sum"),
+                przychod_grosze=("przychod_grosze", "sum"),
+            )
             .sort_values(["przychod_grosze", kolumna], ascending=[False, True])
         )
         wynik["przychod_zl"] = wynik["przychod_grosze"].map(

@@ -11,6 +11,7 @@ from loader import WYMAGANE_KOLUMNY
 
 logger = logging.getLogger(__name__)
 
+
 def _dodatnia_liczba_calkowita(wartosc: str) -> int | None:
     """Konwertuje dodatnią liczbę całkowitą albo zwraca None.
 
@@ -65,7 +66,6 @@ def sprawdz_dane(dane: pd.DataFrame) -> dict:
 
     logger.info("Rozpoczęto walidację danych")
 
-
     brakujace = set(WYMAGANE_KOLUMNY) - set(dane.columns)
     if brakujace:
         raise ValueError(f"Brak wymaganych kolumn: {', '.join(sorted(brakujace))}")
@@ -106,23 +106,29 @@ def sprawdz_dane(dane: pd.DataFrame) -> dict:
 
         cena = _poprawna_cena(rekord["cena_jednostkowa"])
         if cena is None:
-            bledy.append("Cena musi być dodatnią liczbą z maksymalnie 2 miejscami po kropce")
+            bledy.append(
+                "Cena musi być dodatnią liczbą z maksymalnie 2 miejscami po kropce"
+            )
 
         if bledy:
-            odrzucone.append({
-                "wiersz_csv": numer_wiersza,
-                **{kolumna: rekord[kolumna] for kolumna in WYMAGANE_KOLUMNY},
-                "przyczyna": "; ".join(bledy),
-            })
+            odrzucone.append(
+                {
+                    "wiersz_csv": numer_wiersza,
+                    **{kolumna: rekord[kolumna] for kolumna in WYMAGANE_KOLUMNY},
+                    "przyczyna": "; ".join(bledy),
+                }
+            )
         else:
-            poprawne.append({
-                "id_transakcji": identyfikator,
-                "data": data_sprzedazy,
-                "produkt": produkt,
-                "kategoria": kategoria,
-                "ilosc": ilosc,
-                "cena_jednostkowa": cena,
-            })
+            poprawne.append(
+                {
+                    "id_transakcji": identyfikator,
+                    "data": data_sprzedazy,
+                    "produkt": produkt,
+                    "kategoria": kategoria,
+                    "ilosc": ilosc,
+                    "cena_jednostkowa": cena,
+                }
+            )
 
     logger.info(
         "Zakończono walidację. Poprawne %d, odrzucone %d",

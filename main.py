@@ -87,17 +87,16 @@ def wczytaj_w_menu(stan: dict) -> None:
         rejestruj_operacje("Wczytywanie")
 
     except BladWczytywania as blad:
-
         rejestruj_operacje("Wczytywanie", sukces=False)
 
         print(f"Błąd wczytywania: {blad}")
         return
-    stan['nazwa_pliku'] = sciezka.name
-    stan['dane'] = dane
-    stan['walidacja'] = None
-    stan['raport'] = None
-    stan['czas_walidacji'] = None
-    stan['czas_analizy'] = None
+    stan["nazwa_pliku"] = sciezka.name
+    stan["dane"] = dane
+    stan["walidacja"] = None
+    stan["raport"] = None
+    stan["czas_walidacji"] = None
+    stan["czas_analizy"] = None
     print(f"Wczytano {len(dane)} rekordów z pliku {sciezka.name}.")
 
 
@@ -107,11 +106,11 @@ def pokaz_dane(stan: dict) -> None:
     Args:
         stan: Stan zawierający dane do wyświetlenia.
     """
-    if stan['dane'] is None:
+    if stan["dane"] is None:
         print("Najpierw wczytaj plik CSV (opcja 1).")
         return
     print(f"\nPlik: {stan['nazwa_pliku']}; liczba rekordów: {len(stan['dane'])}")
-    print(stan['dane'].head(10).to_string(index=False))
+    print(stan["dane"].head(10).to_string(index=False))
 
 
 def wykonaj_walidacje(stan: dict) -> None:
@@ -120,27 +119,31 @@ def wykonaj_walidacje(stan: dict) -> None:
     Args:
         stan: Stan aplikacji, do którego zapisywany jest wynik walidacji.
     """
-    if stan['dane'] is None:
+    if stan["dane"] is None:
         print("Najpierw wczytaj plik CSV (opcja 1).")
         return
     poczatek = time.perf_counter()
-    wynik = sprawdz_dane(stan['dane'])
-    stan['czas_walidacji'] = time.perf_counter() - poczatek
+    wynik = sprawdz_dane(stan["dane"])
+    stan["czas_walidacji"] = time.perf_counter() - poczatek
 
     rejestruj_operacje("Walidacja")
 
-    logger.info("Czas walidacji:  %.4f s", stan['czas_walidacji'])
-    
-    stan['walidacja'] = wynik
-    stan['raport'] = None
-    stan['czas_analizy'] = None
+    logger.info("Czas walidacji:  %.4f s", stan["czas_walidacji"])
+
+    stan["walidacja"] = wynik
+    stan["raport"] = None
+    stan["czas_analizy"] = None
 
     print(f"\nSprawdzono: {wynik['liczba_wszystkich']}")
     print(f"Poprawne: {len(wynik['poprawne'])}")
     print(f"Odrzucone: {len(wynik['odrzucone'])}")
-    if not wynik['odrzucone'].empty:
+    if not wynik["odrzucone"].empty:
         print("\nPierwsze błędy (maksymalnie 10):")
-        print(wynik['odrzucone'][["wiersz_csv", "przyczyna"]].head(10).to_string(index=False))
+        print(
+            wynik["odrzucone"][["wiersz_csv", "przyczyna"]]
+            .head(10)
+            .to_string(index=False)
+        )
     print(f"Czas walidacji: {stan['czas_walidacji']:.4f} s")
 
 
@@ -150,28 +153,28 @@ def wykonaj_analize(stan: dict) -> None:
     Args:
         stan: Stan z wynikiem walidacji, uzupełniany o raport.
     """
-    if stan['walidacja'] is None:
+    if stan["walidacja"] is None:
         print("Najpierw sprawdź poprawność danych (opcja 3).")
         return
-    if stan['walidacja']['poprawne'].empty:
+    if stan["walidacja"]["poprawne"].empty:
         print("Brak poprawnych rekordów do analizy.")
         return
     poczatek = time.perf_counter()
-    raport = analizuj_sprzedaz(stan['walidacja']['poprawne'])
-    stan['czas_analizy'] = time.perf_counter() - poczatek
+    raport = analizuj_sprzedaz(stan["walidacja"]["poprawne"])
+    stan["czas_analizy"] = time.perf_counter() - poczatek
 
     rejestruj_operacje("Analiza")
 
-    logger.info("Czas analizy: %.4f s", stan['czas_analizy'])
+    logger.info("Czas analizy: %.4f s", stan["czas_analizy"])
 
-    stan['raport'] = raport
+    stan["raport"] = raport
     print(f"\nLiczba transakcji: {raport['liczba_transakcji']}")
     print(f"Sprzedane sztuki: {raport['sprzedane_sztuki']}")
     print(f"Przychód: {raport['przychod']:.2f} zł")
     print("\nSprzedaż według kategorii:")
-    print(raport['wedlug_kategorii'].to_string(index=False))
+    print(raport["wedlug_kategorii"].to_string(index=False))
     print("\nPięć produktów o najwyższym przychodzie:")
-    print(raport['wedlug_produktow'].head(5).to_string(index=False))
+    print(raport["wedlug_produktow"].head(5).to_string(index=False))
     print(f"Czas analizy: {stan['czas_analizy']:.4f} s")
 
 
@@ -186,10 +189,15 @@ def zapytaj_o_nazwe(domyślna: str) -> Path:
     """
     while True:
         nazwa = input(f"Nazwa pliku [{domyślna}]: ").strip() or domyślna
-        if re.fullmatch(r"[\w .-]+\.csv", nazwa, flags=re.IGNORECASE) and nazwa not in {".", ".."}:
+        if re.fullmatch(r"[\w .-]+\.csv", nazwa, flags=re.IGNORECASE) and nazwa not in {
+            ".",
+            "..",
+        }:
             sciezka = KATALOG_WYNIKOW / nazwa
             if sciezka.exists():
-                potwierdzenie = input("Plik istnieje. Nadpisać? [t/N]: ").strip().lower()
+                potwierdzenie = (
+                    input("Plik istnieje. Nadpisać? [t/N]: ").strip().lower()
+                )
                 if potwierdzenie != "t":
                     print("Wybierz inną nazwę pliku.")
                     continue
@@ -203,7 +211,7 @@ def eksportuj_w_menu(stan: dict) -> None:
     Args:
         stan: Stan zawierający raport i wynik walidacji.
     """
-    if stan['raport'] is None or stan['walidacja'] is None:
+    if stan["raport"] is None or stan["walidacja"] is None:
         print("Najpierw wykonaj walidację i analizę (opcje 3 i 4).")
         return
     print("\n1. Raport według kategorii")
@@ -217,11 +225,10 @@ def eksportuj_w_menu(stan: dict) -> None:
     sciezka = zapytaj_o_nazwe(nazwa)
     try:
         if wybor == "1":
-            zapisz_raport(stan['raport'], sciezka)
+            zapisz_raport(stan["raport"], sciezka)
         else:
-            zapisz_odrzucone(stan['walidacja']['odrzucone'], sciezka)
+            zapisz_odrzucone(stan["walidacja"]["odrzucone"], sciezka)
     except BladEksportu as blad:
-
         rejestruj_operacje("Eksport", sukces=False)
 
         print(f"Błąd eksportu: {blad}")
@@ -230,24 +237,25 @@ def eksportuj_w_menu(stan: dict) -> None:
 
     rejestruj_operacje("Eksport")
 
+
 def pokaz_podsumowanie(stan: dict) -> None:
     """Wyświetla stan przetwarzania oraz dostępne pomiary czasu.
 
     Args:
         stan: Aktualny stan aplikacji.
     """
-    if stan['dane'] is None:
+    if stan["dane"] is None:
         print("Nie wczytano jeszcze danych.")
         return
     print(f"\nPlik: {stan['nazwa_pliku']}")
     print(f"Wczytane rekordy: {len(stan['dane'])}")
-    if stan['walidacja'] is None:
+    if stan["walidacja"] is None:
         print("Walidacja: jeszcze nie wykonano")
     else:
         print(f"Poprawne rekordy: {len(stan['walidacja']['poprawne'])}")
         print(f"Odrzucone rekordy: {len(stan['walidacja']['odrzucone'])}")
         print(f"Czas walidacji: {stan['czas_walidacji']:.4f} s")
-    if stan['raport'] is None:
+    if stan["raport"] is None:
         print("Analiza: jeszcze nie wykonano")
     else:
         print(f"Przychód: {stan['raport']['przychod']:.2f} zł")
@@ -290,20 +298,16 @@ def uruchom() -> None:
 
 
 if __name__ == "__main__":
-    
     konfiguruj_logger()
     logger.info("Uruchomiono aplikację DataProcessor")
-    
+
     try:
         uruchom()
 
-        
     except (KeyboardInterrupt, EOFError):
         print("\nPrzerwano działanie aplikacji.")
-
 
     finally:
         pokaz_statystyki()
 
         logger.info("Zakończono pracę aplikacji DataProcessor")
-    
