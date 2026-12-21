@@ -8,14 +8,14 @@ COPY pyproject.toml README.md ./
 COPY main.py loader.py validator.py analyzer.py exporter.py logger.py monitor.py ./
 
 RUN python -m pip install --no-cache-dir build
-RUN python -buuild --wheel
+RUN python -m build --wheel
 
 # URUCHAMIANIE APLIKACJI
 FROM python:3.10-slim 
 
 WORKDIR /app
 
-ENV PYTHONUNBUFFERED = 1
+ENV PYTHONUNBUFFERED=1
 
 COPY --from=builder /build/dist/*.whl /tmp/
 
