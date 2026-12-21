@@ -10,3 +10,6 @@ pytest-cov
 
 # narzędzie do sprawdzania składni 
 ruff
+
+# narzedzie do budowania pakietów Pythona
+build

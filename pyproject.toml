@@ -1,0 +1,31 @@
+# konfiguracja systemu budowania aplikacji
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# informacje o projekcie
+[project]
+name = "dataprocessor"
+version = "1.0.0"
+description = "Aplikacja do analizy danych sprzedazowych"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas"
+]
+
+# polecenia dostępne po zainstalowaniu aplikacji
+[project.scripts]
+dataprocessor = "main:main"
+
+# moduły Pythona
+[tool.setuptools]
+py-modules =[
+    "main",
+    "loader",
+    "validator",
+    "analyzer",
+    "exporter",
+    "logger",
+    "monitor"
+]
